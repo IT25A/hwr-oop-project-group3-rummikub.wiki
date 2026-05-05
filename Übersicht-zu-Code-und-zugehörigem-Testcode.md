@@ -11,6 +11,6 @@ Name:
 
 | Code          | Test          | S             | R             | G             | T             | C             |
 | ------------- | ------------- | ------------- | ------------- | ------------- | ------------- | ------------- |
-| Farbe.kt  | BasicGamepieceCreationTest.`alle Farben existieren`  | c             | c             | c             | c             |  c            |
-| Zahl.kt  | BasicGamepieceCreationTest.`alle Zahlen existieren`  |               |               |               |               |               |
-| Stein.kt  | BasicGamepieceCreationTest.`alle Zahlen, jede Farbe existiert`, BasicGamepieceCreationTest.`alle Farben, jede Zahl existiert`  |               |               |               |               |               |
+| Farbe.kt  | BasicGamepieceCreationTest.`alle Farben existieren`  | c  | c  | c | c  |  c  |
+| Zahl.kt  | BasicGamepieceCreationTest.`alle Zahlen existieren`  | c   |  c  |  c |  c | c |
+| Stein.kt  | BasicGamepieceCreationTest.`alle Zahlen, jede Farbe existiert`, BasicGamepieceCreationTest.`alle Farben, jede Zahl existiert`  |  c |  c  | c             | c  | c |
