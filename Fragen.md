@@ -14,3 +14,5 @@
 
 ### Wann wollen wir coden?
 
+### Wollen wir allgemein auf Umlaute verzichten? Bei mir werden Warnings angezeigt weil das keine ASCI Zeichen sind
+
