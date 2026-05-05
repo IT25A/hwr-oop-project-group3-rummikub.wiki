@@ -5,8 +5,8 @@ Code: möglichst kleinteiliger Codeausschnitt (Methodenname, enum Klasse usw.)
 Test: zugehöriger Test
 Name: 
 -> Wer hat mit gecodet? **c **
--> Wer hat es sich angeschaut und verstanden?** x**
--> Wer hat Fragen offen? ?
+-> Wer hat es sich angeschaut und verstanden? **x**
+-> Wer hat Fragen offen? **?**
 -> Wer hat Verbesserungsvorschläge?** !**
 
 | Code          | Test          | S             | R             | G             | T             | C             |
