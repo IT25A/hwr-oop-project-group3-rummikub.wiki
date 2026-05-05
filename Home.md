@@ -1,0 +1,89 @@
+# Welcome to the hwr-oop-project-group3-rummikub wiki!
+
+## Anforderungen und Todos
+
+### Grundvoraussetzungen:
+- insg. 106 Spielsteine
+- je 26 Steine (2x 1-13) in 4 Farben (Rot, Orange, Schwarz, Blau)
+- Joker: kann einen Stein/ eine Zahl ersetzen; kann durch einen echten Stein ersetzt werden
+- Steinwerte: Zahlensteine 1-13, Joker: 30 Punkte (Wichtig Spielende)
+- Pool mit Steinen die noch nicht im Spiel sind; gemischt
+
+------------------------------------------------------------------------------------------------------------------------
+
+### Spielfunktionen:
+- Spiel anlegen / starten
+    - Steine mischen
+    - Steine austeilen (14 Steine pro Spieler, restliche Steine in einen "Beutel")
+    - Spiel-ID vergeben
+- Sets: 3-4 Steine mit gleicher Zahl, unterschiedliche (!) Farben
+- Runs: mind. 3 aufeinanderfolgende Zahlen (1->13) in derselben Farbe
+- Eröffnung: 30 Punkte notwendig, danach anlegen möglich
+- Spielzug (nach Eröffnung):
+    - Spieler legt ein oder mehrere neue Sets/ Runs
+    - Spieler legt an eine bestehnde Sets/ Runs an
+    - Spieler regorganisiert liegende Sets/ Runs -> am Ende wieder gültige Gruppen/ Serien
+        -Tauscht Joker aus
+    - Spieler kann nicht legen = ein Stein aus den Pool ziehen
+- Spielende wenn ein Spieler hat alle Steine abgelegt hat
+- Spielende:
+    - restliche Spieler zählen Steinwerte + notieren sie als Minuspunkte
+    - Gewinner erhält die Summe aller Minuspunkte der anderen als
+      Pluspunkte
+    + Spielstand anzeigen (Punkteübersicht)
+    + neue Runde starten?? als Option
+- Extra: "help" Funktion, die Regeln und Anleitung anzeigt?
+
+------------------------------------------------------------------------------------------------------------------------
+
+### Speichern:
+- Handsteine aller Spieler
+- verbleibende Steine im Code
+- alle liegenden Kombinationen (mit Zuordnung zu Spieler) --wieso Zuordnung??? gute Frage
+- welcher Spieler an der Reihe ist
+- Filesystem
+- Datenbank
+------------------------------------------------------------------------------------------------------------------------
+
+## Vorschlag Reihenfolge:
+1. Steine (Zuerst ohne Joker)
+-  Beutel
+-  Folge/Gleiche Zahl
+2. Spieler
+3. Spiel
+4. Spielfunktionen
+5. Joker (eher am Ende)
+6. Speichern Filesystem -> im Template ?
+7. Speichern Datenbank -> im Template ?
+8. Projekt formatieren
+
+------------------------------------------------------------------------------------------------------------------------
+
+## Übersicht CLI Features:
+- Spiel anlegen
+    $ rummikub new_game Alice Bob Charlie
+    - Neues Spiel wird angelegt und persistiert (ID zurückgegeben)
+    - Steine gemischt, je 14 Steine ausgeteilt
+    - restliche Steine bilden den Pool
+- Spielstatus anzeigen
+    $ rummikub show 1337
+    - Zeigt Status von Spiel ID 1337
+    - Handsteine des aktuellen Spielers
+    - Anzahl verbleibender Steine im Pool
+    - alle liegenden Kombinationen
+- Kombinationen legen
+    $ rummikub 1337 meld R7 B7 O7
+    - Spieler legt Gruppe/Serie auf den Tisch
+    - Fehlermeldung bei ungültiger Kombination oder zu wenig Punkte (Ersteröffnung)
+    - Ausgabe des neuen Spielzustands
+- Anlegen
+    $ rummikub 1337 add R8 meld:Alice:2
+    - Spieler legt Stein R8 (Rot-8) an bestehende Kombination nr. 2 von Alice
+    - Fehlermeldung bei ungültigem Anlegen
+    - Ausgabe des neuen Spielzustands
+- Stein ziehen:
+    $ rummikub 1337 draw
+    - Spieler zieht einen Stein vom Pool (kein Legen möglich gewesen)
+    - nächster Spieler ist dran
+    - Ausgabe des neuen Spielzustands
+
