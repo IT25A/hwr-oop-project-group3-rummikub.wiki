@@ -1,4 +1,4 @@
-# Fragen:
+
 
 ### Gibt es sowas wie Romme-Hand? Also das die anderen doppelte Punkte bekommen wenn man auf einmal beendet??? 
 -> laut offiziellen Regeln: nein
